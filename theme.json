@@ -1,0 +1,16 @@
+{
+  "id": "immigrant-union",
+  "title": "Seven Seconds: Immigrant Union",
+  "theme": "Immigrant Union",
+  "gameMode": "quiz",
+  "description": "A seven-second Quick Quiz about the Australian-American psychedelic folk and country band Immigrant Union.",
+  "audience": "Immigrant Union fans and Australian music lovers",
+  "locale": "en-AU",
+  "quizFile": "quiz-questions.csv",
+  "backgroundImage": "assets/background.png",
+  "backgroundTitle": "Seven Seconds - Immigrant Union",
+  "brandCharacter": "Aggits",
+  "accentColor": "#d9b35f",
+  "timerSeconds": 7,
+  "shareText": "How well do you know Immigrant Union? Answer before seven seconds runs out!"
+}
