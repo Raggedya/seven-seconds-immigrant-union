@@ -15,9 +15,12 @@ const questionText = document.getElementById("questionText");
 const answerArea = document.getElementById("answerArea");
 const answerText = document.getElementById("answerText");
 const referenceText = document.getElementById("referenceText");
-const bandLinks = document.getElementById("bandLinks");
+const discoveryPage = document.getElementById("discoveryPage");
 const spotifyLink = document.getElementById("spotifyLink");
 const youtubeLink = document.getElementById("youtubeLink");
+const instagramLink = document.getElementById("instagramLink");
+const bandcampLink = document.getElementById("bandcampLink");
+const timerWrap = document.getElementById("timerWrap");
 const timerNumber = document.getElementById("timerNumber");
 
 const AUDIO_VERSION = "20260711-1";
@@ -31,9 +34,11 @@ const DEFAULT_THEME = {
   backgroundImage: "assets/background.png",
   accentColor: "#168dff",
   timerSeconds: 7,
-  bandLinksQuestion: 15,
+  discoveryPage: 5,
   spotifyUrl: "",
   youtubeUrl: "",
+  instagramUrl: "",
+  bandcampUrl: "",
   shareText: "Can you beat the Seven Seconds clock?"
 };
 
@@ -41,6 +46,7 @@ let themeConfig = { ...DEFAULT_THEME };
 let TIMER_SECONDS = DEFAULT_THEME.timerSeconds;
 let quizDeck = null;
 let currentItem = null;
+let pageNumber = 0;
 let questionNumber = 0;
 let timerTick = null;
 let timerFinish = null;
@@ -254,6 +260,8 @@ function applyThemeConfig(config) {
   document.documentElement.style.setProperty("--background-image", `url("${config.backgroundImage}")`);
   spotifyLink.href = config.spotifyUrl;
   youtubeLink.href = config.youtubeUrl;
+  instagramLink.href = config.instagramUrl;
+  bandcampLink.href = config.bandcampUrl;
   const seconds = Number(config.timerSeconds);
   TIMER_SECONDS = Number.isFinite(seconds) && seconds > 0 ? seconds : DEFAULT_THEME.timerSeconds;
   resetTimerDisplay();
@@ -263,6 +271,12 @@ function showNextItem() {
   stopTimer();
   if (!quizDeck) return;
 
+  pageNumber += 1;
+  if (pageNumber === (Number(themeConfig.discoveryPage) || 5)) {
+    showDiscoveryPage();
+    return;
+  }
+
   currentItem = quizDeck.next();
   questionNumber += 1;
   timerCompleted = false;
@@ -270,18 +284,39 @@ function showNextItem() {
   itemType.textContent = "QUICK QUIZ";
   questionText.textContent = currentItem.prompt;
   nextButton.textContent = "Next Question ›";
+  showQuizControls();
   hideAnswer();
-  updateBandLinks();
   revealButton.hidden = true;
   revealButton.disabled = true;
   resetTimerDisplay();
   setControlsRunning(false);
 }
 
-function updateBandLinks() {
-  const targetQuestion = Number(themeConfig.bandLinksQuestion) || 15;
-  const hasBothLinks = Boolean(themeConfig.spotifyUrl && themeConfig.youtubeUrl);
-  bandLinks.hidden = !(hasBothLinks && questionNumber === targetQuestion);
+function showDiscoveryPage() {
+  currentItem = null;
+  timerCompleted = false;
+  bellPlayed = false;
+  hideAnswer();
+  itemType.hidden = true;
+  questionText.hidden = true;
+  timerWrap.hidden = true;
+  discoveryPage.hidden = false;
+  startButton.hidden = true;
+  revealButton.hidden = true;
+  shareButton.hidden = true;
+  nextButton.hidden = false;
+  nextButton.disabled = false;
+  nextButton.textContent = "Continue to Quiz ›";
+}
+
+function showQuizControls() {
+  discoveryPage.hidden = true;
+  itemType.hidden = false;
+  questionText.hidden = false;
+  timerWrap.hidden = false;
+  startButton.hidden = false;
+  shareButton.hidden = false;
+  nextButton.hidden = false;
 }
 
 function hideAnswer() {
@@ -379,7 +414,7 @@ function resetTimerDisplay() {
 
 function setControlsRunning(running) {
   startButton.disabled = running || !currentItem;
-  nextButton.disabled = running || !currentItem;
+  nextButton.disabled = running || (!currentItem && discoveryPage.hidden);
   revealButton.disabled = running || !timerCompleted;
 }
 
@@ -430,5 +465,5 @@ shareButton.addEventListener("click", shareGame);
 window.__sevenSecondsTest = {
   showNextItem,
   finishTimer,
-  getState: () => ({ questionNumber, currentItem: currentItem ? { ...currentItem } : null, isTimerRunning, timerCompleted, timerValue: timerNumber.textContent })
+  getState: () => ({ pageNumber, questionNumber, isDiscoveryPage: !discoveryPage.hidden, currentItem: currentItem ? { ...currentItem } : null, isTimerRunning, timerCompleted, timerValue: timerNumber.textContent })
 };

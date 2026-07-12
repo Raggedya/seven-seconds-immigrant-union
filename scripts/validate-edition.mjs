@@ -7,14 +7,14 @@ const { parseCSV, rowsToObjects } = globalThis.SevenSecondsEngine;
 const root = process.cwd();
 const errors = [];
 const theme = JSON.parse(await readFile(path.join(root, "theme.json"), "utf8"));
-const required = ["id", "title", "theme", "gameMode", "description", "audience", "locale", "quizFile", "backgroundImage", "backgroundTitle", "brandCharacter", "accentColor", "timerSeconds", "bandLinksQuestion", "spotifyUrl", "youtubeUrl", "shareText"];
+const required = ["id", "title", "theme", "gameMode", "description", "audience", "locale", "quizFile", "backgroundImage", "backgroundTitle", "brandCharacter", "accentColor", "timerSeconds", "discoveryPage", "spotifyUrl", "youtubeUrl", "instagramUrl", "bandcampUrl", "shareText"];
 
 for (const field of required) {
   if (theme[field] === undefined || theme[field] === "") errors.push(`theme.json is missing ${field}.`);
 }
 if (theme.gameMode !== "band") errors.push("gameMode must be band for this edition.");
-if (Number(theme.bandLinksQuestion) !== 15) errors.push("Band links must appear on question 15.");
-for (const field of ["spotifyUrl", "youtubeUrl"]) {
+if (Number(theme.discoveryPage) !== 5) errors.push("The dedicated discovery page must be page 5.");
+for (const field of ["spotifyUrl", "youtubeUrl", "instagramUrl", "bandcampUrl"]) {
   try { new URL(theme[field]); }
   catch { errors.push(`${field} must be a valid URL.`); }
 }
