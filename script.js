@@ -15,6 +15,9 @@ const questionText = document.getElementById("questionText");
 const answerArea = document.getElementById("answerArea");
 const answerText = document.getElementById("answerText");
 const referenceText = document.getElementById("referenceText");
+const bandLinks = document.getElementById("bandLinks");
+const spotifyLink = document.getElementById("spotifyLink");
+const youtubeLink = document.getElementById("youtubeLink");
 const timerNumber = document.getElementById("timerNumber");
 
 const AUDIO_VERSION = "20260711-1";
@@ -28,6 +31,9 @@ const DEFAULT_THEME = {
   backgroundImage: "assets/background.png",
   accentColor: "#168dff",
   timerSeconds: 7,
+  bandLinksQuestion: 15,
+  spotifyUrl: "",
+  youtubeUrl: "",
   shareText: "Can you beat the Seven Seconds clock?"
 };
 
@@ -35,6 +41,7 @@ let themeConfig = { ...DEFAULT_THEME };
 let TIMER_SECONDS = DEFAULT_THEME.timerSeconds;
 let quizDeck = null;
 let currentItem = null;
+let questionNumber = 0;
 let timerTick = null;
 let timerFinish = null;
 let timerStartedAt = 0;
@@ -245,6 +252,8 @@ function applyThemeConfig(config) {
   document.getElementById("gameDescription").setAttribute("content", config.description);
   document.documentElement.style.setProperty("--accent", config.accentColor);
   document.documentElement.style.setProperty("--background-image", `url("${config.backgroundImage}")`);
+  spotifyLink.href = config.spotifyUrl;
+  youtubeLink.href = config.youtubeUrl;
   const seconds = Number(config.timerSeconds);
   TIMER_SECONDS = Number.isFinite(seconds) && seconds > 0 ? seconds : DEFAULT_THEME.timerSeconds;
   resetTimerDisplay();
@@ -255,16 +264,24 @@ function showNextItem() {
   if (!quizDeck) return;
 
   currentItem = quizDeck.next();
+  questionNumber += 1;
   timerCompleted = false;
   bellPlayed = false;
   itemType.textContent = "QUICK QUIZ";
   questionText.textContent = currentItem.prompt;
   nextButton.textContent = "Next Question ›";
   hideAnswer();
+  updateBandLinks();
   revealButton.hidden = true;
   revealButton.disabled = true;
   resetTimerDisplay();
   setControlsRunning(false);
+}
+
+function updateBandLinks() {
+  const targetQuestion = Number(themeConfig.bandLinksQuestion) || 15;
+  const hasBothLinks = Boolean(themeConfig.spotifyUrl && themeConfig.youtubeUrl);
+  bandLinks.hidden = !(hasBothLinks && questionNumber === targetQuestion);
 }
 
 function hideAnswer() {
@@ -413,5 +430,5 @@ shareButton.addEventListener("click", shareGame);
 window.__sevenSecondsTest = {
   showNextItem,
   finishTimer,
-  getState: () => ({ currentItem: currentItem ? { ...currentItem } : null, isTimerRunning, timerCompleted, timerValue: timerNumber.textContent })
+  getState: () => ({ questionNumber, currentItem: currentItem ? { ...currentItem } : null, isTimerRunning, timerCompleted, timerValue: timerNumber.textContent })
 };
