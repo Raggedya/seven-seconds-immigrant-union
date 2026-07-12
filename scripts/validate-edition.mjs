@@ -7,12 +7,17 @@ const { parseCSV, rowsToObjects } = globalThis.SevenSecondsEngine;
 const root = process.cwd();
 const errors = [];
 const theme = JSON.parse(await readFile(path.join(root, "theme.json"), "utf8"));
-const required = ["id", "title", "theme", "gameMode", "description", "audience", "locale", "quizFile", "backgroundImage", "backgroundTitle", "brandCharacter", "accentColor", "timerSeconds", "shareText"];
+const required = ["id", "title", "theme", "gameMode", "description", "audience", "locale", "quizFile", "backgroundImage", "backgroundTitle", "brandCharacter", "accentColor", "timerSeconds", "bandLinksQuestion", "spotifyUrl", "youtubeUrl", "shareText"];
 
 for (const field of required) {
   if (theme[field] === undefined || theme[field] === "") errors.push(`theme.json is missing ${field}.`);
 }
-if (theme.gameMode !== "quiz") errors.push("gameMode must be quiz for this edition.");
+if (theme.gameMode !== "band") errors.push("gameMode must be band for this edition.");
+if (Number(theme.bandLinksQuestion) !== 15) errors.push("Band links must appear on question 15.");
+for (const field of ["spotifyUrl", "youtubeUrl"]) {
+  try { new URL(theme[field]); }
+  catch { errors.push(`${field} must be a valid URL.`); }
+}
 for (const asset of [theme.quizFile, theme.backgroundImage, "assets/go.mp3", "assets/ding.mp3"]) {
   try { await access(path.join(root, asset)); }
   catch { errors.push(`Missing required file: ${asset}`); }
@@ -44,4 +49,3 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`Edition valid: ${theme.title} (${quizRows.length} quiz questions).`);
-

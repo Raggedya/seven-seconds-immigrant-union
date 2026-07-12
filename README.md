@@ -8,7 +8,7 @@ https://raggedya.github.io/seven-seconds-immigrant-union/
 
 ## Edition mode
 
-This is a **Quick Quiz-only** edition. It opens directly into gameplay and has no selection screen or Mixed Game.
+This is a **Band Edition** using the Quick Quiz answer-reveal structure. It opens directly into gameplay and has no selection screen or Mixed Game. On question 15 it displays links to Immigrant Union's official Spotify artist page and most-viewed official YouTube music video.
 
 ## Research basis
 
