@@ -58,13 +58,22 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 .answer-label{font-size:.64rem;letter-spacing:2px;font-weight:900;color:#a9cfff;margin-bottom:4px}
 .answer-text{font-size:1rem;line-height:1.25;font-weight:800;color:#fff;overflow-wrap:anywhere}
 .reference-text{font-size:.72rem;line-height:1.25;color:#b8c5d3;margin-top:5px}
-.band-links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 9px}
+.discovery-page{display:flex;flex-direction:column;align-items:center;gap:10px}
+.aggits-portrait{
+  width:120px;height:142px;border-radius:18px;border:2px solid var(--accent);
+  background:var(--background-image) right -3px top -35px / 300px 450px no-repeat;
+  box-shadow:0 0 16px rgba(217,179,95,.42)
+}
+.discovery-page h1{font-size:1.35rem;line-height:1.08;color:var(--accent)}
+.discovery-links{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .band-link{
-  min-height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  padding:6px 8px;color:#fff;text-decoration:none;font-size:.74rem;font-weight:900;
+  min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  padding:7px 8px;color:#fff;text-decoration:none;font-size:.82rem;font-weight:900;
   border:1px solid rgba(255,255,255,.28)
 }
 .spotify-link{background:#167b3e}.youtube-link{background:#a31919}
+.instagram-link{background:linear-gradient(135deg,#7c3eb7,#d33c72,#e38b32)}
+.bandcamp-link{background:#176d7c}
 .band-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 .timer-wrap{display:flex;justify-content:center;margin-top:10px}
@@ -102,7 +111,7 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
   .question-card{padding:13px 16px 12px;margin-bottom:8px}
   .question-text{min-height:67px;font-size:1.18rem}
   .answer-area{max-height:80px;padding:7px 9px;margin-bottom:8px}
-  .band-links{margin-bottom:6px;gap:5px}.band-link{min-height:30px;font-size:.68rem;padding:4px 5px}
+  .discovery-page{gap:7px}.aggits-portrait{width:100px;height:116px;background-size:260px 390px;background-position:right -3px top -30px}.discovery-page h1{font-size:1.18rem}.discovery-links{gap:6px}.band-link{min-height:36px;font-size:.76rem;padding:5px}
   .timer-wrap{margin-top:6px}.timer-ring{width:94px;height:94px;border-width:7px}
   .timer-number{font-size:2.55rem}.buttons{gap:6px}
   .main-button,.secondary-button,.reveal-button{height:43px;font-size:1rem}

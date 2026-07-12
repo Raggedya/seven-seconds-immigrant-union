@@ -12,8 +12,10 @@
   "brandCharacter": "Aggits",
   "accentColor": "#d9b35f",
   "timerSeconds": 7,
-  "bandLinksQuestion": 15,
+  "discoveryPage": 5,
   "spotifyUrl": "https://open.spotify.com/artist/2IlmAr3B2x6SpUXNN3XdCL",
-  "youtubeUrl": "https://www.youtube.com/watch?v=-3s2skY-Nmo",
+  "youtubeUrl": "https://www.youtube.com/watch?v=A2IMTB9B4XM",
+  "instagramUrl": "https://www.instagram.com/explore/tags/immigrantunion/",
+  "bandcampUrl": "https://immigrantunionmusic.bandcamp.com/",
   "shareText": "How well do you know Immigrant Union? Answer before seven seconds runs out!"
 }
